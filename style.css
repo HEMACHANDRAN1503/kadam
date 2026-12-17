@@ -85,3 +85,40 @@ h3{font-size:16px}
 s{margin:0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.layout{display:grid;grid-template-columns:1.55fr 1fr;align-items:start;gap:28px}
+.layout>div{min-width:0}
+.box,.notice{border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;overflow-wrap:anywhere}
+.box h2{margin:0 0 10px}
+aside{position:sticky;top:14px;background:#faf9f6}
+.notice,.green{color:#146240;font-weight:700}
+.notice{background:#eff7f0;border:none}
+.line,.total{padding:18px 0;border-top:1px solid var(--line)}
+.line .photo{width:24%;border-radius:12px}
+.grow{flex:1}
+.controls,.step,.methods{justify-content:start;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.controls,.methods,#fields{margin-top:16px}
+.step,.controls select,.methods button{border:1px solid var(--line);border-radius:30px;font-size:14px}
+.step button{width:38px}
+.controls select{padding:10px}
+.methods [aria-pressed=true]{background:#191917;color:white}
+.paybar b{display:none}
+.narrow{max-width:630px;margin:auto}
+.error{color:#b42110;margin-top:8px}
+.box label,dialog label{display:block;margin:12px 0;font-weight:600;min-width:0}
+main input,dialog input,#bank{display:block;width:100%;padding:13px;border:1px solid #aaa;border-radius:10px;margin:5px 0;font-weight:400}
+.coupon{border-left:5px solid var(--red)}
+.locked{background:#f7f7f5;border-left-color:#aaa;color:#535353}
+.check{font-size:42px;color:white;background:#126341;border-radius:50%;width:76px;text-align:center;line-height:76px;animation:pop .6s ease;margin:20px 0}
+@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-25deg)}}
+@media(max-width:760px){
+.layout{display:block}
+.box{padding:14px}
+.line{gap:6px}.line .photo{width:22%}.line>button{padding:4px}
+.inner{font-size:14px}
+.controls{gap:4px}.step{gap:4px}
+.controls select{padding:8px}
+.paybar{position:fixed;bottom:0;left:0;width:100%;background:white;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:14px 5% calc(14px + env(safe-area-inset-bottom))}
+.paybar b{display:block}.paybar button{width:auto;margin:0}
+aside{position:static}
+}
+@media print{header,.strip,button{display:none}}
