@@ -1,12 +1,31 @@
 ﻿<!doctype html>
-<html lang="en-IN"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kadam — Shoes</title>
-<link rel="stylesheet" href="style.css">
-<div class="strip">FREE DELIVERY ABOVE ₹999 &nbsp; ✦ &nbsp; PAN INDIA</div>
-<header></header><main tabindex="-1">Loading shoes…</main>
-<dialog aria-label="Choose options"></dialog>
-<div id="toast" role="status"></div>
-<script src="store.js"></script><script src="app.js"></script>
-<script src="bag.js"></script><script src="checkout.js"></script>
-<script>start()</script></html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kadam — Shoes</title>
+    <link rel="preload" href="assets/shoes.png" as="image" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header></header>
+    <main id="content" tabindex="-1" aria-busy="true">
+      <div role="status">Loading shoes…</div>
+      <div class="skeleton" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+    </main>
+    <footer>Made with <span>❤</span> by Hemachandran</footer>
+    <dialog aria-label="Choose options"></dialog>
+    <div id="toast" role="status"></div>
+    <div class="sr" id="announce" role="status"></div>
+    <script src="store.js"></script>
+    <script src="app.js"></script>
+    <script src="bag.js"></script>
+    <script src="checkout.js"></script>
+    <script>
+      start();
+    </script>
+  </body>
+</html>
