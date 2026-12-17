@@ -1,6 +1,6 @@
-﻿# Kadam — a sneaker store for India
+# Kadam — a sneaker store for India
 
-[Walkthrough (76 seconds)](walkthrough.mp4) · [Mobile and desktop screenshots](screens/)
+[Open Kadam](https://hemachandran1503.github.io/kadam/) · [Watch the walkthrough](https://hemachandran1503.github.io/kadam/walkthrough.mp4) · [Mobile and desktop screenshots](screens/)
 
 ## Run locally
 
@@ -17,7 +17,7 @@ The first tap opens the size picker. Its Add button stays disabled until the sho
 Plain HTML, CSS and JavaScript keep this five-screen prototype easy to run and inspect. All images and fonts are local.
 
 - `store.js` defines the catalogue and the pure price calculation. The bag stores product IDs, UK sizes and quantities. Each render derives prices from those IDs.
-- `app.js` handles screen changes, catalogue controls and local storage. Only the bag, coupon code and wishlist persist.
+- `app.js` handles screen changes, catalogue controls and local storage. The bag, coupon code, wishlist and last successful payment method persist. No payment credentials or delivery addresses are stored.
 - `bag.js` renders line items, coupon eligibility and the shared order summary.
 - `checkout.js` handles the temporary address, payment validation and order snapshot. A modal blocks repeat payments. Confirmation clears the stored bag immediately so a refresh cannot restore a completed purchase.
 
@@ -30,8 +30,14 @@ Delivery costs ₹49 through ₹999 and is free from ₹1,000, based on sale pri
 3. Enter `fail@upi` and retry with `demo@upi`. Card checkout accepts only the displayed test numbers. Use 12/32, 123 and Demo User. All payment methods are simulated. Use fictional address information only.
 4. Try two Sahyadri pairs. Cash on delivery is disabled.
 
+## Accessibility and review
+
+The store supports keyboard controls, a skip link, status announcements and reduced motion. The fixed footer credits Hemachandran. On phones, the payment button sits above it. After a removal, use the Undo button or Ctrl/Cmd + Z while the message is visible.
+
+Checks in Chrome covered the five screens, size dialog, card form, a saved demo card, coupon invalidation, bag persistence, a failed UPI payment, retry and cash on delivery. Automated axe-core checks at 360px and 1440px complement keyboard testing. They cannot establish full WCAG conformance.
+
 ## Trade-offs and next steps
 
-The catalogue uses one generated studio image sheet for consistent lighting. This loads all twelve shoes together. A larger store would benefit from separate responsive images. Each screen renders from scratch, which keeps state predictable but can lose keyboard focus during line edits. Next steps include focus restoration, browser history, more size guidance and automated cross-browser coverage. Inventory, payments, addresses and fulfilment are simulated.
+The catalogue uses one generated studio image sheet for consistent lighting. This loads all twelve shoes together. A larger store would benefit from separate responsive images. Screen changes move focus to the new main heading region. After a quantity change, focus returns to the relevant control. Next steps include browser history, more size guidance and cross-browser coverage. Inventory, payments, addresses and fulfilment are simulated.
 
 Built with AI assistance for implementation, original product imagery and browser testing. Barlow Condensed and DM Sans are bundled with their licenses in assets.
