@@ -122,3 +122,9 @@ main input,dialog input,#bank{display:block;width:100%;padding:13px;border:1px s
 aside{position:static}
 }
 @media print{header,.strip,button{display:none}}
+main:focus-visible{outline:none}
+.logo i{letter-spacing:-4px}
+@media(max-width:760px){
+main.wrap{position:relative}
+.order{top:23px;right:0}
+}
